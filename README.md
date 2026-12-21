@@ -1,6 +1,6 @@
 # Mariage de Mamadou & Fatou
 
-Site d'invitation digitale : Henné Time le vendredi 1er janvier 2027 et mariage le samedi 2 janvier 2027 à Keur Massar.
+Site d'invitation digitale : Henné Time le jeudi 31 décembre 2026 et mariage le samedi 2 janvier 2027 à Keur Massar.
 
 Site statique (HTML, CSS et JavaScript, sans étape de build), prêt pour Vercel.
 
