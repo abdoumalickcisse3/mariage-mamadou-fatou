@@ -24,3 +24,9 @@ Les horaires se modifient dans la section « Le Programme » (`Horaires communiq
 - `index.html` : toute la page.
 - `img/` : photos du shooting, vidéos animées (Higgsfield), musique, ornements.
 - `fonts/` : polices (Great Vibes, Cormorant Garamond, Jost, Cinzel, Amiri).
+
+## Compter les invités (Google Sheet)
+
+Chaque réponse du formulaire peut s'enregistrer dans une Google Sheet, qui calcule le total des personnes confirmées (cellule G2).
+Suivre les 3 étapes en tête de `google-apps-script.gs`, puis coller l'URL obtenue dans `SHEETS_URL` en haut du script de `index.html`.
+Le message WhatsApp reste proposé en plus si `WHATSAPP` est rempli.

@@ -392,6 +392,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 // ---- À compléter ----
 const WHATSAPP = '';   // numéro des mariés, format international sans + ni espaces, ex. 221771234567
 const YANGO = '';      // lien Yango
+const SHEETS_URL = ''; // URL de l'application Web Google Apps Script (voir google-apps-script.gs)
 // ---------------------
 const $ = id => document.getElementById(id);
 const LAT = 14.768784, LNG = -17.297129;
@@ -545,6 +546,10 @@ $('f').addEventListener('submit', e => {
     ? `Salam ! C'est ${nom}. Je confirme ma présence au mariage de Mamadou & Fatou le 2 janvier 2027 (${nb} personne${nb > 1 ? 's' : ''}).`
     : `Salam ! C'est ${nom}. Je ne pourrai malheureusement pas être présent(e) au mariage de Mamadou & Fatou.`)
     + (mot ? `\n\nMot pour les mariés : ${mot}` : '');
+  if (SHEETS_URL) {
+    const fd = new URLSearchParams({nom, presence: oui ? 'oui' : 'non', personnes: oui ? nb : '0', message: mot});
+    fetch(SHEETS_URL, {method: 'POST', mode: 'no-cors', body: fd}).catch(() => {});
+  }
   if (WHATSAPP) {
     const a = document.createElement('a');
     a.target = '_blank'; a.rel = 'noopener';
@@ -552,7 +557,7 @@ $('f').addEventListener('submit', e => {
     a.textContent = 'Envoyer sur WhatsApp';
     $('msg').replaceChildren('Votre message est prêt. ', a);
   } else {
-    $('msg').textContent = 'Merci ' + nom + ' ! Le numéro WhatsApp des mariés sera bientôt ajouté.';
+    $('msg').textContent = 'Merci ' + nom + ', votre réponse a bien été enregistrée !';
   }
   burst(40, 250);
 });
