@@ -227,14 +227,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <!-- ENVELOPPE -->
 <div id="intro">
   <img class="bism" src="img/bism.png" alt="Bismillah ar-Rahman ar-Rahim">
-  <div class="pills"><span class="pill">HENNÉ TIME · 01 JANV</span><span class="pill">MARIAGE · 02 JANV</span></div>
+  <div class="pills"><span class="pill">HENNÉ TIME · 31 DÉC</span><span class="pill">MARIAGE · 02 JANV</span></div>
   <div class="dot"></div>
   <div class="script names">Mamadou <b>&amp;</b> Fatou</div>
-  <div class="caps when">1 &amp; 2 janvier 2027</div>
+  <div class="caps when">31 décembre 2026 &amp; 2 janvier 2027</div>
   <div class="rule"><span class="dot" style="margin:0"></span></div>
   <button class="env2" id="env" type="button" aria-label="Ouvrir l'invitation">
     <video id="envv" src="img/enveloppe.mp4" poster="img/enveloppe.jpg" muted playsinline preload="auto"></video>
-    <span class="card" id="card"><span class="caps">Vous êtes invités</span><span class="script">Mamadou<br>&amp; Fatou</span><span class="caps">1 &amp; 2 janvier 2027</span><span class="caps" style="opacity:.7">Keur Massar</span></span>
+    <span class="card" id="card"><span class="caps">Vous êtes invités</span><span class="script">Mamadou<br>&amp; Fatou</span><span class="caps">31 déc. &amp; 2 janv.</span><span class="caps" style="opacity:.7">Keur Massar</span></span>
   </button>
   <div class="caps tap">Touchez pour ouvrir</div>
 </div>
@@ -270,9 +270,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section id="date">
   <div class="rv wrap">
     <h2>Date à retenir</h2>
-    <div class="month">Janvier 2027</div>
+    <div class="month">Décembre 2026 · Janvier 2027</div>
     <div class="cal" id="cal"></div>
-    <div class="legend"><i class="o"></i>HENNÉ TIME · VEN 1 <i></i>MARIAGE · SAM 2</div>
+    <div class="legend"><i class="o"></i>HENNÉ TIME · JEU 31 DÉC <i></i>MARIAGE · SAM 2</div>
     <img class="divider" src="img/divider.png" alt="">
   </div>
 </section>
@@ -308,7 +308,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="henne" id="henne">
   <div class="rv">
     <div class="lant"><video src="img/lanterne.mp4" poster="img/lanterne.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
-    <div class="pill2">VENDREDI 01 JANVIER 2027</div>
+    <div class="pill2">JEUDI 31 DÉCEMBRE 2026</div>
     <h2>Henné Time</h2>
     <p class="htxt">À la veille de notre union, nous vous invitons à partager une soirée de henné tout en douceur, entre rires, chants et traditions, entourés de celles et ceux qui nous sont chers.</p>
     <div class="arch h"><video src="img/henne.mp4" poster="img/henne.jpg" autoplay muted loop playsinline aria-label="Mains décorées au henné"></video></div>
@@ -328,15 +328,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <!-- PROGRAMME -->
 <section class="prog" id="programme">
   <div class="rv">
-    <div class="caps">01 &amp; 02 janvier 2027</div>
+    <div class="caps">31 décembre 2026 &amp; 2 janvier 2027</div>
     <h2>Le Programme</h2>
     <div class="tl">
-      <div class="it"><div class="day">01<small>VENDREDI</small><i style="background-image:url(img/lanterne.jpg);background-size:cover"></i></div>
+      <div class="it"><div class="day">31<small>JEUDI</small><i style="background-image:url(img/lanterne.jpg);background-size:cover"></i></div>
         <div class="c"><h3>HENNÉ TIME</h3><p>Une soirée de henné en famille et entre amies, entre rires, chants et traditions.</p><p class="t">Horaires communiqués très bientôt</p></div></div>
       <div class="it"><div class="day">02<small>SAMEDI</small><i style="background-image:url(img/rings.png)"></i></div>
         <div class="c"><h3>CÉLÉBRATION DU MARIAGE</h3><p>Notre union sera scellée à Keur Massar, entourés de nos familles et de nos proches.</p><p class="t" id="heure">Horaires communiqués très bientôt</p></div></div>
     </div>
-    <div class="band"><div class="caps gold">Henné Time</div><div>Vendredi 1er janvier</div><div class="caps gold" style="margin-top:10px">Mariage</div><div>Samedi 2 janvier · Keur Massar</div></div>
+    <div class="band"><div class="caps gold">Henné Time</div><div>Jeudi 31 décembre 2026</div><div class="caps gold" style="margin-top:10px">Mariage</div><div>Samedi 2 janvier · Keur Massar</div></div>
   </div>
 </section>
 
@@ -381,7 +381,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="arch"><video src="img/couple.mp4" poster="img/couple.jpg" autoplay muted loop playsinline aria-label="Mamadou et Fatou"></video></div>
     <p>Votre présence à nos côtés est le plus beau des cadeaux.</p>
     <p>Merci de partager avec nous ce jour de joie.</p>
-    <div class="caps foot">Mamadou &amp; Fatou · 1 &amp; 2 janvier 2027 · Keur Massar</div>
+    <div class="caps foot">Mamadou &amp; Fatou · 31.12.2026 &amp; 02.01.2027 · Keur Massar</div>
   </div>
 </section>
 
@@ -445,12 +445,12 @@ $('env').addEventListener('click', async () => {
   setTimeout(finish, 7000);
 }, {once: true});
 
-// calendrier janvier 2027 (le 1er est un vendredi)
+// calendrier janvier 2027 (le 1er est un vendredi) ; le henné est la veille du 1er : jeudi 31 décembre
 const head = ['LU','MA','ME','JE','VE','SA','DI'].map(d => `<span class="h">${d}</span>`).join('');
-const blanks = '<span></span>'.repeat(4);
+const blanks = '<span></span>'.repeat(3) + '<span class="hn" title="Jeudi 31 décembre 2026 · Henné">31</span>';
 const heart = '<svg viewBox="0 0 48 48" fill="none" stroke="#a8823a" stroke-width="1.6"><path d="M24 41s-15-9.2-15-20a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 10.8-15 20-15 20Z"/></svg>';
 $('cal').innerHTML = head + blanks + Array.from({length: 31}, (_, i) =>
-  i + 1 === 2 ? `<span class="d">${heart}2</span>` : i === 0 ? '<span class="hn">1</span>' : `<span>${i + 1}</span>`).join('');
+  i + 1 === 2 ? `<span class="d">${heart}2</span>` : `<span>${i + 1}</span>`).join('');
 
 // compte à rebours
 const target = new Date(2027, 0, 2, 0, 0, 0).getTime();
