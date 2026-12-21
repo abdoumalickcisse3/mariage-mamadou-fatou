@@ -76,8 +76,19 @@ p{margin:0 0 12px}
 .hero .date{font:italic 500 21px 'Cormorant Garamond';margin:4px 0 12px}
 .hero .loc{display:flex;align-items:center;justify-content:center;gap:12px;color:#f6e7c6}
 .hero .loc:before,.hero .loc:after{content:"";width:28px;height:1px;background:currentColor}
-.scrolldown{margin-top:20px;color:#fff;text-decoration:none;display:inline-block}
-.scrolldown svg{display:block;margin:4px auto 0;width:18px;animation:bob 1.6s infinite}
+.scrolldown{margin-top:22px;color:#fff;text-decoration:none;display:inline-flex;flex-direction:column;align-items:center;gap:10px;animation:sdIn 1s 1.2s both}
+.sd-pill{display:flex;align-items:center;gap:12px;padding:10px 20px 10px 12px;border-radius:999px;background:#ffffff1f;border:1px solid #d9b86a99;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px #0004;animation:sdGlow 2.4s ease-in-out infinite}
+.sd-phone{position:relative;width:22px;height:34px;border:1.8px solid #f6e7c6;border-radius:11px;flex:none}
+.sd-phone i{position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--gold2);animation:sdDot 1.6s cubic-bezier(.5,0,.5,1) infinite}
+.sd-txt{display:grid;text-align:left;font:600 12px Jost;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.sd-txt small{font:italic 400 14px 'Cormorant Garamond',serif;letter-spacing:.02em;text-transform:none;color:#f6e7c6cc;margin-top:1px}
+.sd-chev{display:grid;justify-items:center;margin-top:-2px}
+.sd-chev svg{width:22px;height:11px;fill:none;stroke:var(--gold2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:-3px;opacity:0;animation:sdChev 1.8s infinite}
+.sd-chev svg:nth-child(2){animation-delay:.2s}.sd-chev svg:nth-child(3){animation-delay:.4s}
+@keyframes sdDot{0%{transform:translateY(0);opacity:0}25%{opacity:1}80%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+@keyframes sdChev{0%{opacity:0;transform:translateY(-6px)}40%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+@keyframes sdGlow{50%{box-shadow:0 8px 24px #0004,0 0 0 6px #d9b86a22}}
+@keyframes sdIn{from{opacity:0;transform:translateY(16px)}}
 @keyframes bob{50%{transform:translateY(5px)}}
 #music-btn{position:fixed;top:16px;right:16px;z-index:50;width:46px;height:46px;border-radius:50%;border:0;background:var(--deep);color:var(--gold2);display:none;place-items:center;box-shadow:0 6px 16px #0004;cursor:pointer}
 #music-btn svg{width:20px;height:20px}
@@ -181,7 +192,7 @@ nav{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:4
 nav.on{transform:translate(-50%,0)}
 #quick{position:fixed;right:12px;bottom:86px;z-index:46;display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateX(140%);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.3,1.25);pointer-events:none}
 #quick.on{opacity:1;transform:none;pointer-events:auto}
-#quick.on.hide{opacity:0;transform:translateX(140%);pointer-events:none}
+#quick.on.hero,#quick.on.hide{opacity:0;transform:translateX(140%);pointer-events:none}
 #quick a{position:relative;display:grid;justify-items:center;gap:5px;text-decoration:none}
 #quick .o{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#56402a,var(--deep) 70%);color:var(--gold2);box-shadow:0 0 0 1.5px #d9b86aaa,0 0 0 4px #f7f1e6cc,0 10px 22px #2a1c1066}
 #quick .o svg{width:22px;height:22px}
@@ -264,7 +275,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="script names">Mamadou <b>&amp;</b> Fatou</div>
     <div class="date">Samedi 2 janvier 2027</div>
     <div class="caps loc">Keur Massar · Dakar</div>
-    <a class="caps scrolldown" href="#verset">Défilez<svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2l8 8 8-8"/></svg></a>
+    <a class="scrolldown" href="#verset" aria-label="Faites défiler pour découvrir l'invitation">
+      <span class="sd-pill"><span class="sd-phone"><i></i></span><span class="sd-txt">Faites défiler<small>pour découvrir l'invitation</small></span></span>
+      <span class="sd-chev"><svg viewBox="0 0 20 12"><path d="M2 2l8 8 8-8"/></svg><svg viewBox="0 0 20 12"><path d="M2 2l8 8 8-8"/></svg><svg viewBox="0 0 20 12"><path d="M2 2l8 8 8-8"/></svg></span>
+    </a>
   </div>
 </section>
 
@@ -561,7 +575,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) links.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + e.target.id));
 }), {rootMargin: '-45% 0px -50% 0px'});
 ['histoire','photos','henne','programme','lieux','rsvp','merci'].forEach(id => spy.observe($(id)));
-const heroObs = new IntersectionObserver(([e]) => $('nav').classList.toggle('on', !e.isIntersecting), {threshold: .35});
+const heroObs = new IntersectionObserver(([e]) => { $('nav').classList.toggle('on', !e.isIntersecting); $('quick').classList.toggle('hero', e.isIntersecting); }, {threshold: .35});
 heroObs.observe($('accueil'));
 
 // RSVP WhatsApp
