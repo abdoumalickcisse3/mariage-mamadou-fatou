@@ -179,9 +179,19 @@ input,select,textarea{font:16px Jost,sans-serif;padding:12px 14px;border:1px sol
 /* ===== Menu bas ===== */
 nav{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:45;display:flex;background:#2a1d10ee;backdrop-filter:blur(8px);border-radius:999px;padding:5px;box-shadow:0 10px 24px #0005;transition:transform .5s;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
 nav.on{transform:translate(-50%,0)}
-#quick{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:46;display:flex;gap:8px;max-width:calc(100vw - 16px)}
-#quick a{background:#87672a;color:#fff;text-decoration:none;font:600 12px Jost;letter-spacing:.02em;padding:12px 16px;border-radius:999px;box-shadow:0 8px 18px #0004;white-space:nowrap;animation:float 6s ease-in-out infinite}
-#quick a+a{background:var(--deep);color:var(--gold2);animation-delay:-3s}
+#quick{position:fixed;right:12px;bottom:86px;z-index:46;display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateX(140%);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.3,1.25);pointer-events:none}
+#quick.on{opacity:1;transform:none;pointer-events:auto}
+#quick.on.hide{opacity:0;transform:translateX(140%);pointer-events:none}
+#quick a{position:relative;display:grid;justify-items:center;gap:5px;text-decoration:none}
+#quick .o{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#56402a,var(--deep) 70%);color:var(--gold2);box-shadow:0 0 0 1.5px #d9b86aaa,0 0 0 4px #f7f1e6cc,0 10px 22px #2a1c1066}
+#quick .o svg{width:22px;height:22px}
+#quick .o:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px dashed #a8823a99;animation:spin 14s linear infinite}
+#quick .r .o{background:radial-gradient(circle at 35% 30%,#e7c97f,#a8823a 75%);color:#fff}
+#quick .r .o:before{content:"";position:absolute;inset:0;border-radius:50%;animation:ring 2.6s ease-out infinite}
+#quick small{font:600 8.5px Cinzel,serif;letter-spacing:.14em;color:var(--deep);background:#fffaf2e6;border:1px solid var(--line);border-radius:999px;padding:3px 8px;box-shadow:0 3px 8px #5a41201f;white-space:nowrap}
+#quick a:active .o{transform:scale(.92)}
+@keyframes ring{0%{box-shadow:0 0 0 0 #d9b86a99}100%{box-shadow:0 0 0 16px #d9b86a00}}
+@keyframes spin{to{transform:rotate(360deg)}}
 nav a{color:#f6e7c6cc;text-decoration:none;font:500 9.5px Jost;letter-spacing:.1em;padding:10px 6px;border-radius:999px;white-space:nowrap}
 nav a.act{background:var(--gold);color:#fff}
 
@@ -389,7 +399,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </section>
 
 <nav id="nav"><a href="#histoire">HISTOIRE</a><a href="#photos">PHOTOS</a><a href="#henne">HENNÉ</a><a href="#programme">PROGRAMME</a><a href="#lieux">LIEUX</a><a href="#rsvp">RSVP</a><a href="#merci">MERCI</a></nav>
-<div id="quick"><a href="#lieux">📍 Localisation</a><a href="#rsvp">✉️ Confirmer ma présence</a></div>
+<div id="quick">
+  <a href="#lieux" aria-label="Voir la localisation"><span class="o"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span><small>LIEU</small></a>
+  <a href="#rsvp" class="r" aria-label="Confirmer ma présence"><span class="o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/><path d="M9 11l2 2 4-4"/></svg></span><small>JE VIENS</small></a>
+</div>
 
 <script>
 {
@@ -432,6 +445,7 @@ const openSite = () => {
   $('intro').classList.add('gone');
   document.body.classList.remove('locked');
   mb.style.display = 'grid';
+  $('quick').classList.add('on');
   burst(90, 300);
   setInterval(() => burst(6, 200), 2500);
 };
@@ -530,6 +544,14 @@ const closeLb = () => { $('lb').hidden = true; };
 $('lbx').addEventListener('click', closeLb);
 $('lb').addEventListener('click', e => { if (e.target.id === 'lb') closeLb(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+// boutons rapides : cachés quand on est déjà sur le lieu ou le formulaire
+const seen = new Set();
+const qObs = new IntersectionObserver(es => {
+  es.forEach(e => e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id));
+  $('quick').classList.toggle('hide', seen.size > 0);
+}, {threshold: .2});
+['lieux', 'rsvp'].forEach(id => qObs.observe($(id)));
 
 // apparitions + menu actif
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold: .15});
