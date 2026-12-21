@@ -179,6 +179,9 @@ input,select,textarea{font:16px Jost,sans-serif;padding:12px 14px;border:1px sol
 /* ===== Menu bas ===== */
 nav{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:45;display:flex;background:#2a1d10ee;backdrop-filter:blur(8px);border-radius:999px;padding:5px;box-shadow:0 10px 24px #0005;transition:transform .5s;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
 nav.on{transform:translate(-50%,0)}
+#quick{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:46;display:flex;gap:8px;max-width:calc(100vw - 16px)}
+#quick a{background:var(--gold);color:#fff;text-decoration:none;font:600 12px Jost;letter-spacing:.06em;padding:12px 16px;border-radius:999px;box-shadow:0 8px 18px #0004;white-space:nowrap;animation:float 6s ease-in-out infinite}
+#quick a+a{background:var(--deep);color:var(--gold2);animation-delay:-3s}
 nav a{color:#f6e7c6cc;text-decoration:none;font:500 9.5px Jost;letter-spacing:.1em;padding:10px 6px;border-radius:999px;white-space:nowrap}
 nav a.act{background:var(--gold);color:#fff}
 
@@ -386,6 +389,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </section>
 
 <nav id="nav"><a href="#histoire">HISTOIRE</a><a href="#photos">PHOTOS</a><a href="#henne">HENNÉ</a><a href="#programme">PROGRAMME</a><a href="#lieux">LIEUX</a><a href="#rsvp">RSVP</a><a href="#merci">MERCI</a></nav>
+<div id="quick"><a href="#lieux">📍 Localisation</a><a href="#rsvp">✉️ Confirmer ma présence</a></div>
 
 <script>
 {
