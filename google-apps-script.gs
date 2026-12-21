@@ -8,7 +8,7 @@ function doPost(e) {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(['Date', 'Nom', 'Présence', 'Personnes', 'Message']);
     sheet.getRange('G1').setValue('Total invités confirmés');
-    sheet.getRange('G2').setFormula('=SUMIF(C:C;"oui";D:D)');
+    sheet.getRange('G2').setFormula('=SUMIF(C:C,"oui",D:D)');
   }
   const p = e.parameter;
   sheet.appendRow([new Date(), p.nom || '', p.presence || '', Number(p.personnes) || 0, p.message || '']);
